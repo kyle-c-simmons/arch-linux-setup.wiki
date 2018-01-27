@@ -145,9 +145,11 @@ editor 0
 Setup the boot loader UUID. 
 <pre><code># vim /boot/loader/entries/arch.conf</pre></code>
 
-To get the UUID in Vim enter the below line and copy this into where the UUID is below. 
-<pre><code>:read ! blkid /dev/sda2
+Get the UUID in Vim:
+<pre><code>:read ! blkid /dev/sda2</pre></code>
 
+Enter the following code in this configuration file
+<pre><code>
 title Arch Linux
 linux /vmlinuz-linux
 initrd /initramfs-linux.img
