@@ -2,7 +2,7 @@
 [[Getting Started]]
 
 # Test design
-[[Arch Linux setup]]
+[[Setting up Arch Linux]]
 [[Post installation]]
 [[Xfce4 setup]]
 
