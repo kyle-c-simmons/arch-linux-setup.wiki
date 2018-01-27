@@ -19,7 +19,7 @@ Check if your system is running UEFI by entering the following:
 #### Check network connectivity
 Setup wifi or ethernet so the packages can be downloaded from the mirrors later on.
 
-Check the connectivity by pinging Google.
+Check the connectivity by pinging Google:
 <pre><code># ping -c 3 8.8.8.8</pre></code>
 
 #### Setup mirrors
@@ -44,7 +44,7 @@ The name you choose for your LVM is the last step will be used for the "lvm" her
 <pre><code># cryptsetup open —type luks /dev/sda2 lvm</pre></code>
 
 #### LVM setup
-Setup phsical volume
+Setup phsical volume:
 <pre><code># pvcreate /dev/mapper/lvm</pre></code>
 
 Setup volume and volume name
@@ -115,8 +115,10 @@ Add a user: (NAME is the user)
 Setup users password:
 <pre><code># passwd NAME</pre></code>
 
-Configure the sudoers file to allow the new user to use 'sudo'. Uncomment the line '%wheel ALL=(ALL) ALL'
+Configure the sudoers file:
 <pre><code># vim /etc/sudoers</pre></code>
+Uncomment the line to allow the new user to use 'sudo':
+<pre><code>%wheel ALL=(ALL) ALL</pre</code>
 
 ***
 
@@ -133,7 +135,7 @@ Add encrypt and lvm2 to the line below after keyboard. This will allow you to us
 Setup the boot loader path:
 <pre><code># bootctl —path=/boot/ install</pre></code>
 
-Edit the config file with following lines
+Edit the config file with following lines:
 <pre><code>
 # vim /boot/loader/loader.conf
 
@@ -142,13 +144,13 @@ timeout 5
 editor 0
 </pre></code>
 
-Setup the boot loader UUID. 
+Setup the boot loader UUID:
 <pre><code># vim /boot/loader/entries/arch.conf</pre></code>
 
 Get the UUID in Vim:
 <pre><code>:read ! blkid /dev/sda2</pre></code>
 
-Enter the following code in this configuration file
+Enter the following code in this configuration file:
 <pre><code>
 title Arch Linux
 linux /vmlinuz-linux
