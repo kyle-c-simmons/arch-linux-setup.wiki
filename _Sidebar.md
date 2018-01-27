@@ -1,5 +1,5 @@
 # Overview
-[[Getting Started]]
+[[Home]]
 
 [[Setting up Arch Linux]]
 
