@@ -3,8 +3,8 @@
 A secure Arch linux setup with UEFI, encrypted LVM LUKS and hardened system. Download the current version of Arch Linux which can be downloaded at archlinux.org/download. If Arch is being setup on a virtual machine make sure to change settings to UEFI.
 
 ### Requiements
-* An internet connection throughout the installation.
-* UEFI is required. 
+* An internet connection throughout the installation
+* UEFI is required
 * Arch Linux ISO
 * Patienece
 
