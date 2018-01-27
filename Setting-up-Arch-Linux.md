@@ -62,8 +62,7 @@ The home lvcreate will allocate any other space available to home.
 #### Mount and format partitions   
 Format the partitions with ex54 and swap if used in previous steps.
 
-<pre><code>
-# mount /dev/mapper/volume-root /mnt
+<pre><code># mount /dev/mapper/volume-root /mnt
 # mkdir /mnt/home
 # mkdir /mnt/boot
 # mount /dev/mapper/volume-home /mnt/home
@@ -86,8 +85,7 @@ Fstab is the file system table used to decide how each partition is used. To gen
 
 #### Setup configuration files
 Edit the locale.gen file and uncomment your country
-<pre><code>
-# vim /etc/locale.gen 
+<pre><code># vim /etc/locale.gen 
 # locale-gen
 # locale > /etc/locale.conf
 </pre></code>
@@ -102,8 +100,7 @@ Setup the clock:
 <pre><code># hwclock —systohc —utc</pre></code>
 
 Enable the 32 bit repositories (optional), this allows you to install extra packages if needed. Allows both 64 and 32bit programs to be installed. To enable this edit the configuration file and uncomment [multilib].
-<pre><code>
-# vim /etc/pacman.conf
+<pre><code># vim /etc/pacman.conf
 # pacman -Sy
 </pre></code>
 
@@ -159,9 +156,8 @@ options cryptdevice=UUID=1234-566-67-80:volume root=/dev/mapper/volume-root quie
 
 ### Finalise the Arch installation 
 To finish off the installation we need to exit chroot, umount all the partitions, and reboot the machine.
-</pre></code>
-# exit
+<pre><code># exit
 # umount -R /mnt
 # reboot
-
+</pre></code>
 Once the machine has been rebooted, a login prompt will appear. 
