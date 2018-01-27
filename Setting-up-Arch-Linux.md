@@ -85,8 +85,10 @@ Fstab is the file system table used to decide how each partition is used. To gen
 
 #### Setup configuration files
 Edit the locale.gen file and uncomment your country
-<pre><code># vim /etc/locale.gen 
-# locale-gen
+<pre><code># vim /etc/locale.gen</pre></code>
+
+Once your location is uncommented, enter the following commands:
+<pre><code># locale-gen
 # locale > /etc/locale.conf
 </pre></code>
 
