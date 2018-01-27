@@ -99,7 +99,7 @@ Setup the timezone:
 <pre><code># ln -s /usr/share/zoneinfo/Europe/London /etc/localtime</pre></code>
 
 Setup the clock:
-<pre><code># hwclock —systohc —utc<pre><code>
+<pre><code># hwclock —systohc —utc</pre></code>
 
 Enable the 32 bit repositories (optional), this allows you to install extra packages if needed. Allows both 64 and 32bit programs to be installed. To enable this edit the configuration file and uncomment [multilib].
 <pre><code>
