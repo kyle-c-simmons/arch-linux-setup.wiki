@@ -1,5 +1,6 @@
 # Overview
 [[Getting Started]]
+
 [[Setting up Arch Linux]]
 
 [[Post installation]]
