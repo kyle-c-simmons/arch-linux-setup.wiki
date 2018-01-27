@@ -6,7 +6,7 @@
 
 [[Post installation]]
 
-[[Xfce4 setup]]
+[[Setting up Xfce4]]
 
 
 
