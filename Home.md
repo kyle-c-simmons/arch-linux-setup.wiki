@@ -1,6 +1,6 @@
 # Table of contents
 1. [Introduction](#introduction)
-2. [Setting up Arch Linux](#setting-up-arch)
+2. [Setup Arch Linux with UEFI, LVM and LUKS](#setting-up-arch)
     1. [Sub paragraph](#subparagraph1)
 3. [Another paragraph](#paragraph2)
 
