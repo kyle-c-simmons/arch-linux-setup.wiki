@@ -1,11 +1,11 @@
 
-## Setup Arch Linux with UEFI, LVM, LUKS and hardened system
+## Setup Arch Linux with UEFI, LVM and LUKS
 A secure Arch linux setup with UEFI, encrypted LVM LUKS and hardened system. Download the current version of Arch Linux which can be downloaded at archlinux.org/download. If Arch is being setup on a virtual machine make sure to change settings to UEFI.
 
-### Setup the partitions
+### Initial setup
 
-#### 1. Check network connectivity and setup mirrors
-UEFI is required for this tutorial. Check if your sysem is running UEFI by entering the following:
+#### Check network connectivity
+UEFI is required for your tutorial. Check if your sysem is running UEFI by entering the following:
 >ls /sys/firmware/efi
 (show example)
 
@@ -16,12 +16,12 @@ Setup wifi or ethernet so the packages can be downloaded from the mirrors later 
 Check the connectivity by pinging Google.
 >ping -c 3 8.8.8.8
 
-Get Mirrorlists from your location and add them to configuration file.
-https://www.archlinux.org/mirrorlist/
+#### Setup mirrors
+Get [mirrorlists](https://www.archlinux.org/mirrorlist/) from your location and add them to configuration file.
 >vim /etc/pacman.d/mirrorlist
 
-#### 2. Setup partitions (EFI and LVM)
-Gdisk can be used to identity the partitions currently on your system and create new partitions
+### Setup the partitions
+[Gdisk](https://www.rodsbooks.com/gdisk/gdisk.html) can be used to identity the partitions currently on your system and create new partitions
 >gdisk /dev/sda
 
 >gdisk -o 
@@ -30,8 +30,7 @@ Gdisk can be used to identity the partitions currently on your system and create
 
 >gdisk -w
 
-
-#### 3. Encrypt the partitions (LUKS)
+Encrypt the partitions (LUKS)
 To encrypt the our entire system we will be using LUKS. The name you choose for your LVM is the last step will be used for the "lvm" here. This will encrypt the LVM /dev/sda2 with LUKS.
 >cryptsetup luksFormat /dev/sda2
 
@@ -68,18 +67,17 @@ Format the partitions with ex54 and swap if used in previous steps.
 ### Setup base system
 Now that we have setup the partiitons, LVM and mounted them. We can begin installing the base system and setup configuration files.
 
-#### 6. Install base system
 Start by installing base and base-devl. In addition to installing the base system we are installing some wifi tools, Vim and sudo.
 >pacstrap /mnt base base-devel wireless_tools dialog wpa_supplicant wpa_actiond vim sudo
 
-#### 7. Generate fstab
+#### Generate fstab
 Fstab is the file system table used to decide how each partition is used. To generate fstab we type the following line:
 >genfstab -p /mnt >> /mnt/etc/fstab
 
-#### 8. Chroot into the system
+#### Chroot into the system
 >arch-chroot /mnt
 
-#### 9. Setup configuration files
+#### Setup configuration files
 Edit the locale.gen file and select your country
 >vim /etc/locale.gen 
 
@@ -87,8 +85,8 @@ Edit the locale.gen file and select your country
 
 >locale > /etc/locale.conf
 
-Enter hostname
-> vim /etc
+Enter hostname:
+> vim /etc/hostname
 
 Timezone and clock
 ln -s /usr/share/zoneinfo/Europe/London /etc/localtime
@@ -109,7 +107,7 @@ passwd NAME
 %wheel ALL=(ALL) ALL 
 (Allow users to use sudo
 
-Change boot order
+#### Boot loader
 /etc/mkinitcpio.conf
 base udev autodetect modconf block keyboard encrypt lvm2 filesystem fsck
 mkinitcpio -p linux
