@@ -187,4 +187,4 @@ To finish off the installation we need to exit chroot, umount all the partitions
 </pre></code>
 Once the machine has been rebooted, a login prompt will appear and the installation is complete. 
 
-If issues ouccur during the installation you can chroot back into Arch and backtrack to makke changes.
+If issues ouccur during the installation you can mount the LVM and chroot back into Arch and backtrack to make changes.
