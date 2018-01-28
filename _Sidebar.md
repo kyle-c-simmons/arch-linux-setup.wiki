@@ -7,5 +7,7 @@
 
 [[Setting up Xfce4]]
 
+[[Hardening Arch Linux]]
+
 
 
