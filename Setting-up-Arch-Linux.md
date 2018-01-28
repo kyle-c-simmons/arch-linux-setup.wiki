@@ -11,7 +11,7 @@ A secure Arch linux setup with UEFI, encrypted LVM LUKS and hardened system. Dow
 * An internet connection throughout the installation
 * UEFI is required
 * Arch Linux ISO
-* Patience
+* Previous Linux experience
 ***
 
 
@@ -34,18 +34,37 @@ Get [mirrorlists](https://www.archlinux.org/mirrorlist/) from your location and 
 ***
 
 ### Setup the partitions
-[Gdisk](https://www.rodsbooks.com/gdisk/gdisk.html) can be used to identity the partitions currently on your system and create new partitions
-<pre><code>gdisk /dev/sda
-gdisk -o 
-gdisk -n
-gdisk -w
+Check partitions and disk space. The amount of GB each logical volume will depend on your disk space.
+<pre><code>lsblk</pre></code>
+
+[Gdisk](https://www.rodsbooks.com/gdisk/gdisk.html) can be used to create new partitions. 2 partitions will be created in this example. The first one is for the UEFI boot and the second one is for the LVM. Enter the following command to begin configuring the partitions:
+<pre><code># gdisk /dev/sda</pre></code>
+**WARNING** This next command will overwrite all partiitons. Confirm the overwrite when prompted.
+<pre><code>o</pre></code>
+Creating the first partiton will be EFI, 512MB is efficent enough for a boot partiton.
+<pre><code>n
+Partion number (choose default usally, press enter)
+First sector (press enter)
+Last sector (+512MB)
+Hex code (ef00)
+</pre></code>
+Entering the ef00 will chane it to a **EFI system** partiton. The second partition will be the Linux LVM which will be encrypted and will contain the file system.
+<pre><code>n
+Partition number (choose default)
+First sector (press enter)
+Last sector (press enter, this will use the remaining space on the disk for the partition) 
+Hex code (8e00)
+</pre></code>
+Save the partiton changes:
+<pre><code>
+w
 </pre></code>
 
-Encrypt the partitions (LUKS)
-To encrypt the our entire system we will be using LUKS. This will encrypt the LVM /dev/sda2 with LUKS.
+#### Encrypt the partition (LUKS)
+To encrypt  our entire system we will be using LUKS. This will encrypt the LVM /dev/sda2 with LUKS. A passphase for the partition is required.
 <pre><code># cryptsetup luksFormat /dev/sda2</pre></code>
 
-The name you choose for your LVM is the last step will be used for the "lvm" here. 
+The 'lvm' is the name of the LVM. For simplicity i named it 'lvm'.
 <pre><code># cryptsetup open —type luks /dev/sda2 lvm</pre></code>
 
 #### LVM setup
