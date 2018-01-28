@@ -63,7 +63,7 @@ The 'lvm' is the name of the LVM. For simplicity i named it 'lvm'.
 <pre><code># cryptsetup open —type luks /dev/sda2 lvm</pre></code>
 
 #### LVM setup
-Setup phsical volume:
+Setup physical volume:
 <pre><code># pvcreate /dev/mapper/lvm</pre></code>
 
 Setup volume and volume name
