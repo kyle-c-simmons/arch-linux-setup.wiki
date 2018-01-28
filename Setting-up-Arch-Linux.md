@@ -1,11 +1,6 @@
 
 ## Setup Arch Linux with UEFI, LVM and LUKS  <a name="setting-up-arch"></a>
 A secure Arch linux setup with UEFI, encrypted LVM LUKS and hardened system. Download the current version of Arch Linux which can be downloaded at archlinux.org/download. If Arch is being setup on a virtual machine make sure to change settings to UEFI.
-<div id='id-section1'/>
-## Section 1
-<div id='id-section2'/>
-## Section 2
-
 
 ### Requiements
 * An internet connection throughout the installation
