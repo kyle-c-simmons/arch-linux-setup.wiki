@@ -81,12 +81,12 @@ The home lvcreate will allocate any other space available to home.
 #### Mount and format partitions   
 Format the partitions with ex54 and swap if used in previous steps.
 
-<pre><code># mount /dev/mapper/volume-root /mnt
-# mkdir /mnt/home
-# mkdir /mnt/boot
-# mount /dev/mapper/volume-home /mnt/home
-# mount /dev/sda1 /mnt/boot
-# swapon /dev/mapper/volume-swap
+<pre><code>mount /dev/mapper/volume-root /mnt
+mkdir /mnt/home
+mkdir /mnt/boot
+mount /dev/mapper/volume-home /mnt/home
+mount /dev/sda1 /mnt/boot
+swapon /dev/mapper/volume-swap
 </pre></code>
 
 ***
@@ -104,31 +104,31 @@ Fstab is the file system table used to decide how each partition is used. To gen
 
 #### Setup configuration files
 Edit the locale.gen file and uncomment your country
-<pre><code># vim /etc/locale.gen</pre></code>
+<pre><code>vim /etc/locale.gen</pre></code>
 
 Once your location is uncommented, enter the following commands:
-<pre><code># locale-gen
-# locale > /etc/locale.conf
+<pre><code>locale-gen
+locale > /etc/locale.conf
 </pre></code>
 
 Enter hostname:
-<pre><code># vim /etc/hostname</pre></code>
+<pre><code>vim /etc/hostname</pre></code>
 
 Setup the timezone:
-<pre><code># ln -s /usr/share/zoneinfo/Europe/London /etc/localtime</pre></code>
+<pre><code>ln -s /usr/share/zoneinfo/Europe/London /etc/localtime</pre></code>
 
 Setup the clock:
-<pre><code># hwclock —systohc —utc</pre></code>
+<pre><code>hwclock —systohc —utc</pre></code>
 
 Enable the 32 bit repositories (optional), this allows you to install extra packages if needed. Allows both 64 and 32bit programs to be installed. To enable this edit the configuration file and uncomment [multilib].
-<pre><code># vim /etc/pacman.conf
-# pacman -Sy
+<pre><code>vim /etc/pacman.conf
+pacman -Sy
 </pre></code>
 
 #### Basic user configuration
 
 Setup a root password:
-<pre><code># passwd</pre></code>
+<pre><code>passwd</pre></code>
 
 Add a user: (NAME is the user)
 <pre><code># useradd -m -g users -G wheel, storage,power -s /bin/bash NAME</pre></code>
@@ -146,7 +146,7 @@ Uncomment the line to allow the new user to use 'sudo':
 ### Boot loader
 
 Access the following config file:
-<pre><code># vim /etc/mkinitcpio.conf</pre></code>
+<pre><code>vim /etc/mkinitcpio.conf</pre></code>
 
 Add encrypt and lvm2 to the line below after keyboard. This will allow you to use the keyboard to enter your password before 'encrypt' is run. If this is not entered, the keyboard will not work when entering the password.
 <pre><code># base udev autodetect modconf block keyboard encrypt lvm2 filesystem fsck. </pre></code>
@@ -154,11 +154,11 @@ Add encrypt and lvm2 to the line below after keyboard. This will allow you to us
 <pre><code># mkinitcpio -p linux</pre></code>
 
 Setup the boot loader path:
-<pre><code># bootctl —path=/boot/ install</pre></code>
+<pre><code>bootctl —path=/boot/ install</pre></code>
 
 Edit the config file with following lines:
 <pre><code>
-# vim /boot/loader/loader.conf
+vim /boot/loader/loader.conf
 
 default arch 
 timeout 5
@@ -166,7 +166,7 @@ editor 0
 </pre></code>
 
 Setup the boot loader UUID:
-<pre><code># vim /boot/loader/entries/arch.conf</pre></code>
+<pre><code>vim /boot/loader/entries/arch.conf</pre></code>
 
 Get the UUID in Vim:
 <pre><code>:read ! blkid /dev/sda2</pre></code>
@@ -181,9 +181,9 @@ options cryptdevice=UUID=1234-566-67-80:volume root=/dev/mapper/volume-root quie
 
 ### Finalise the Arch installation 
 To finish off the installation we need to exit chroot, umount all the partitions, and reboot the machine.
-<pre><code># exit
-# umount -R /mnt
-# reboot
+<pre><code>exit
+umount -R /mnt
+reboot
 </pre></code>
 Once the machine has been rebooted, a login prompt will appear and the installation is complete. 
 
